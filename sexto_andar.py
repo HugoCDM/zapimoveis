@@ -122,7 +122,7 @@ async def fetch_all_apartments(url, cookies, payload, raw_headers, referer_url):
                 if not hits:
                     break
 
-                all_hits.extend(hits)
+                all_hits.extend(item.get('_source', {}) for item in hits)
                 if len(hits) < page_size:
                     break
 
@@ -138,7 +138,7 @@ async def fetch_all_apartments(url, cookies, payload, raw_headers, referer_url):
         all_hits = list(first_hits)
 
         for hits, _ in pages:
-            all_hits.extend(hits)
+            all_hits.extend(item.get('_source', {}) for item in hits)
         
         return all_hits
 
